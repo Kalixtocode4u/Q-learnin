@@ -12,7 +12,7 @@ public class QTabela{
     
     for(int a = 0; a < LINHAS; a++){
       for(int b = 0; b < COLUNAS; b++){
-        for(int c = 0; c < 4; c++){
+        for(int c = 0; c < EAcao.TAMANHO; c++){
           tabela[a][b][c] = 0;
         }
       }
@@ -47,10 +47,10 @@ public class QTabela{
   }
   
   public int melhorAcao(int i, int j){
-    int valor = 0;
-    int melhorAcao = EAcao.CIMA;
+    int valor = -999;
+    int melhorAcao = EAcao.NENHUM;
     for(int acao : EAcao.TODOS){
-      if(valor < this.tabela[i][j][acao]){
+      if(valor < this.tabela[i][j][acao] && this.tabela[i][j][acao] != 0){
         valor = this.tabela[i][j][acao];
         melhorAcao = acao;
       }

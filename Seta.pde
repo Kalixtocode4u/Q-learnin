@@ -15,29 +15,57 @@ public class Seta{
     int xx = this.x * this.tamanho;
     int yy = this.y * this.tamanho;
     
+    float margem = this.tamanho / 4;
+    
+    //float lado = this.tamanho - margem;
+    //float triangulo_altura = (lado * sqrt(3)) / 2;
+    //float algo = lado - triangulo_altura;
+    
     noStroke();
     switch(this.acao){
       case 0://CIMA
-        fill(255,255,0); // amarelo
-        triangle(xx, yy + this.tamanho, xx + this.tamanho / 2, yy, xx + this.tamanho, yy + this.tamanho);
+        fill(255,255,0);
+        triangle(xx + margem,
+                 yy + this. tamanho - margem,
+                 xx + this.tamanho / 2,
+                 yy + margem,
+                 xx + this.tamanho - margem,
+                 yy + this.tamanho - margem
+                );
         break;
       case 1://BAIXO
         fill(255,0,255); // magenta
-        triangle(xx, yy, xx + this.tamanho / 2, yy + this.tamanho, xx + this.tamanho, yy);
+        triangle(xx + margem,
+                  yy + margem,
+                  xx + this.tamanho / 2,
+                  yy + this.tamanho - margem,
+                  xx + this.tamanho - margem,
+                  yy + margem
+        );
         break;
       case 2://ESQUERDA
         fill(255,127,0); // laranja
-        triangle(xx + this.tamanho, yy, xx, yy + this.tamanho / 2, xx + this.tamanho, yy + this.tamanho);
+        triangle(xx + this.tamanho - margem,
+                  yy + margem,
+                  xx + margem,
+                  yy + this.tamanho / 2,
+                  xx + this.tamanho - margem,
+                  yy + this.tamanho - margem
+         );
         break;
       case 3://DIREITA
         fill(0,255,0);
-        triangle(xx, yy, xx + this.tamanho, yy + this.tamanho / 2, xx, yy + this.tamanho);
+        triangle(xx + margem,
+                  yy + margem,
+                  xx + this.tamanho - margem,
+                  yy + this.tamanho / 2,
+                  xx + margem,
+                  yy + this.tamanho - margem
+        );
         break;
       default://NENHUM
-        fill(0);
-        circle(this.x + this.tamanho / 2, this.y + this.tamanho / 2, this.tamanho);
-        fill(255);
-        circle(this.x + this.tamanho / 2, this.y + this.tamanho / 2, 3 * this.tamanho / 2);
+        fill(200);
+        circle(xx + this.tamanho / 2, yy + this.tamanho / 2, 2 * this.tamanho / 3);
         break;
     }
   }

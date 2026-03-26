@@ -8,8 +8,9 @@ final float SRT_EPSILON = 1.0;
 final float MIN_EPSILON = 0.001;
 final float TAXA_EPSILON = 0.0015;
 
-final int MAX_EPISODIOS = 50;
+final int MAX_EPISODIOS = 500;
 final int MAX_PASSOS = LINHAS * COLUNAS;
+final int MAX_TENTATIVAS = 10;
 
 private final int RECOMPENSA_PASSO = -5;
 private final int RECOMPENSA_FOGO = -10;
@@ -23,14 +24,18 @@ QTabela qtabela;
 void setup(){
   size(800, 600);
   labirinto = new Tabuleiro();
-  robo = new Agente(0, 0, labirinto.casa_tamanho);
+  robo = new Agente(2, 2, labirinto.casa_tamanho);
   qtabela = new QTabela();
-  //frameRate(10);
+  //frameRate(1);
 }
 
 void draw(){
   background(220);
+  text(qtabela.epsilon, LINHAS * labirinto.casa_tamanho+20, 50);
+  
   labirinto.show();
+  robo.show();
+  showSetas(qtabela, labirinto, labirinto.casa_tamanho);
   
   if(episodio <= MAX_EPISODIOS){
     robo.passos++;
@@ -44,15 +49,12 @@ void draw(){
     
     int recompensa = calcularRecompensa(labirinto.Get(robo.x,robo.y));
     
-    showSetas(qtabela, labirinto.casa_tamanho);
-    
-    fazAcao(robo, acao);
-    
     updateQTabela(qtabela, robo.x, robo.y, acao, recompensa, pre_x, pre_y);
     robo.recompensa_total += recompensa;
-    robo.show();
     labirinto.showMuroPremio();
     if(robo.status == EAgenteStatus.SUCESSO || robo.passos == MAX_PASSOS){
+      qtabela.descontarEpsilon();
+      episodio++;
       reset(robo);
     }
   }else{
@@ -85,9 +87,6 @@ public void fazAcao(Agente agente, int acao){
     case 3:
       novo_y++;
       break;
-    default:
-      //
-      break;
   }
   
   if(novo_x < LINHAS && novo_x >= 0 && novo_y < COLUNAS && novo_y >= 0){
@@ -96,8 +95,6 @@ public void fazAcao(Agente agente, int acao){
       agente.y = novo_y;
       agente.status = EAgenteStatus.CONTINUA;
     }else{
-      agente.x = novo_x;
-      agente.y = novo_y;
       agente.status = EAgenteStatus.CONFLITO;
     }
   }
@@ -139,16 +136,19 @@ public void updateQTabela(QTabela qtabela, int i, int j, int acao, int recompens
   qtabela.Put(i,j, acao, novo_q);
 }
 
-void showSetas(QTabela qtabela, int tam){
+void showSetas(QTabela qtabela, Tabuleiro tabuleiro, int tam){
   textAlign(CENTER);
+  textSize(16);
   for(int i = 0; i < LINHAS; i++){
     for(int j = 0; j < COLUNAS; j++){
-      int valor = qtabela.melhorValor(i,j);
-      int acao = qtabela.melhorAcao(i,j);
-      Seta seta = new Seta(acao, i, j, tam);
-      seta.show();
-      fill(0);
-      text(valor, (i * tam) + (tam / 2), (j * tam) + (tam / 2) + 10);
+      if(tabuleiro.Get(i,j) == ECasa.VAZIO){
+        int valor = qtabela.melhorValor(i,j);
+        int acao = qtabela.melhorAcao(i,j);
+        Seta seta = new Seta(acao, i, j, tam);
+        seta.show();
+        fill(0);
+        text(valor, (i * tam) + (tam / 2), (j * tam) + (tam / 2) + 3);
+      }
     }
   }
 }

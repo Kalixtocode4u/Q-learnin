@@ -19,7 +19,7 @@ public class Tabuleiro{
     
     for(int i = 0; i < LINHAS; i++){
       for(int j = 0; j < COLUNAS; j++){
-        casas[i][j] = ECasa.VAZIO;
+        casas[i][j] = ECasa.VAZIO; 
       }
     }
     
@@ -52,7 +52,6 @@ public class Tabuleiro{
     noStroke();
     for(int i = 0; i < LINHAS; i++){
       for(int j = 0; j < COLUNAS; j++){
-        ECasa casa = casas[i][j];
         if(!ehAndavel(i,j)){
           color cor = colorirCasa(Get(i,j));
           fill(cor);
